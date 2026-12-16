@@ -71,7 +71,9 @@
 }
 </style>
 <style>
-  html, body { margin:0; background:#000000; }
+  html, body { margin:0; background:#000000; overflow-x:clip; }
+  *, *::before, *::after { box-sizing:border-box; }
+  img { max-width:100%; }
   body { color:#FFFFFF; font-family:"TikTok Sans",TikTokVF,Arial,"Helvetica Neue",Helvetica,sans-serif; font-weight:500; letter-spacing:-0.01em; -webkit-font-smoothing:antialiased; }
   a { color:#2DCCD3; text-decoration:none; }
   a:hover { color:#BAF6F0; text-decoration:underline; }
@@ -136,7 +138,7 @@
   </div>
 </div>
 
-<div style="min-width:0;max-width:100%;box-sizing:border-box;padding:80px 32px 64px;display:flex;flex-direction:column;gap:20px;background:#000000">
+<div style="min-width:0;max-width:100%;width:100%;box-sizing:border-box;padding:80px clamp(14px,3vw,32px) 64px;display:flex;flex-direction:column;gap:20px;background:#000000">
 
   <div style="position:relative;background:#0D0D0D;border:1px solid rgba(255,255,255,0.15);border-radius:5px 5px 5px 56px;padding:26px 28px 26px 34px;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-start;gap:32px">
     <div style="position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:999px;background:#000000"></div>
@@ -211,30 +213,32 @@
       <div style="font-size:17px;font-weight:700;color:#FFFFFF">{{ rep.title }}</div>
       <div style="font-size:12px;font-weight:600;color:#FBEB35">{{ rep.status }}</div>
     </div>
-    <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+    <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;min-width:0">
       <sc-for list="{{ rep.hero }}" as="h" hint-placeholder-count="3">
-        <div style="border:1px solid rgba(45,204,211,0.45);border-radius:5px;padding:16px;background:#101414">
+        <div style="border:1px solid rgba(45,204,211,0.45);border-radius:5px;padding:16px;background:#101414;min-width:0;overflow-wrap:break-word">
           <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#2DCCD3">{{ h.label }}</div>
           <div style="margin-top:8px;font-size:30px;font-weight:900;color:#FFFFFF;font-variant-numeric:tabular-nums">{{ h.value }}</div>
-          <div style="margin-top:6px;font-size:12px;color:#BDBDBD;line-height:1.55">{{ h.detail }}</div>
+          <div style="margin-top:8px;font-size:12px;font-weight:800;color:{{ h.attColor }}">{{ h.att }}</div>
+          <div style="margin-top:5px;height:7px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden"><div style="height:100%;width:{{ h.bar }}%;background:{{ h.barColor }}"></div></div>
+          <div style="margin-top:8px;font-size:12px;color:#BDBDBD;line-height:1.55">{{ h.detail }}</div>
         </div>
       </sc-for>
     </div>
-    <div style="margin-top:14px;overflow-x:auto">
-      <div style="min-width:760px">
-        <div style="display:grid;grid-template-columns:1.4fr 0.7fr 0.7fr 1fr 1.6fr;gap:12px;border-bottom:1px solid rgba(255,255,255,0.2);padding:8px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7C7C7C">
+    <div style="margin-top:14px;overflow-x:auto;max-width:100%">
+      <div style="min-width:min(760px,100%)">
+        <div style="display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(70px,0.6fr) minmax(80px,0.65fr) minmax(150px,1fr) minmax(180px,1.5fr);gap:12px;border-bottom:1px solid rgba(255,255,255,0.2);padding:8px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7C7C7C">
           <div>Metric</div><div style="text-align:right">Actual</div><div style="text-align:right">Goal</div><div>Attainment</div><div>Definition / coverage</div>
         </div>
         <sc-for list="{{ rep.rows }}" as="r" hint-placeholder-count="10">
-          <div style="display:grid;grid-template-columns:1.4fr 0.7fr 0.7fr 1fr 1.6fr;gap:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 0;align-items:start">
+          <div style="display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(70px,0.6fr) minmax(80px,0.65fr) minmax(150px,1fr) minmax(180px,1.5fr);gap:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 0;align-items:start">
             <div style="font-size:13px;font-weight:600;color:#FFFFFF">{{ r.label }}</div>
             <div style="font-size:14px;font-weight:700;color:#FFFFFF;text-align:right;font-variant-numeric:tabular-nums">{{ r.actual }}</div>
             <div style="font-size:13px;color:#BDBDBD;text-align:right;font-variant-numeric:tabular-nums">{{ r.goal }}</div>
             <div>
-              <div style="font-size:12px;font-weight:700;color:{{ r.color }}">{{ r.att }}</div>
+              <div style="font-size:12px;font-weight:800;color:{{ r.color }};line-height:1.4;overflow-wrap:break-word">{{ r.att }}</div>
               <div style="margin-top:5px;height:5px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden"><div style="height:100%;width:{{ r.bar }}%;background:{{ r.color }}"></div></div>
             </div>
-            <div style="font-size:11px;color:#7C7C7C;line-height:1.45">{{ r.note }}</div>
+            <div style="font-size:11px;color:#9A9A9A;line-height:1.45;min-width:0;overflow-wrap:break-word">{{ r.note }}</div>
           </div>
         </sc-for>
       </div>
@@ -313,7 +317,7 @@
     <div id="sec-health" data-sec="health" style="scroll-margin-top:76px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#7C7C7C">1 · Health summary and focus next phase</div>
     <div style="margin-top:10px"><span style="font-size:11px;font-weight:600;letter-spacing:0.04em;color:#2ECC71;border:1px solid #2ECC71;border-radius:999px;padding:4px 10px">FY26 year to date · Phases 1–7 · matched-phase actual vs goal</span></div>
     <div style="margin-top:8px;font-size:12px;color:#7C7C7C;line-height:1.6">Green = at or above goal · orange = 80–99% of goal · red = under 80%. Onboarding rate is milestone Join creators divided by the eligible roster. PGC80 posts and rate below use only phases with both actual and goal, so they align with the reporting table above; the old Phase 2-only figures (300 of 705 posts = 43%, 20% vs 41% rate = 49% of goal) were one phase, not year to date.</div>
-    <div style="margin-top:20px;display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start">
+    <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:32px;align-items:start;min-width:0">
       <div>
         <div style="font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#2ECC71">Ahead of goal</div>
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:13px">
@@ -321,10 +325,26 @@
             <div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px">
                 <div style="font-size:13px;color:#FFFFFF">{{ h.name }}</div>
-                <div style="font-size:13px;font-weight:600;color:{{ h.color }};font-variant-numeric:tabular-nums">{{ h.read }}</div>
+                <div style="font-size:13px;font-weight:600;color:{{ h.readColor }};font-variant-numeric:tabular-nums;text-align:right">{{ h.read }}</div>
               </div>
               <div style="margin-top:6px;height:10px;background:#171717;border-radius:3px;overflow:hidden">
                 <div style="height:100%;width:{{ h.barPct }}%;background:{{ h.color }}"></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:20px;height:1px;background:rgba(255,255,255,0.2)"></div>
+        <div style="margin-top:20px;height:1px;background:rgba(255,255,255,0.2)"></div>
+        <div style="margin-top:20px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#EDEDED">Key actuals · SRP + views · no comparable goal</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:13px">
+          <sc-for list="{{ z3.actuals }}" as="h" hint-placeholder-count="2">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap">
+                <div style="font-size:13px;font-weight:700;color:#FFFFFF">{{ h.name }}</div>
+                <div style="font-size:13px;font-weight:700;color:#EDEDED;text-align:right;font-variant-numeric:tabular-nums">{{ h.read }}</div>
+              </div>
+              <div style="margin-top:6px;height:10px;background:#171717;border-radius:3px;overflow:hidden">
+                <div style="height:100%;width:100%;background:#8A8A8A"></div>
               </div>
             </div>
           </sc-for>
@@ -336,25 +356,10 @@
             <div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px">
                 <div style="font-size:13px;color:#FFFFFF">{{ h.name }}</div>
-                <div style="font-size:13px;font-weight:600;color:{{ h.color }};font-variant-numeric:tabular-nums">{{ h.read }}</div>
+                <div style="font-size:13px;font-weight:600;color:{{ h.readColor }};font-variant-numeric:tabular-nums;text-align:right">{{ h.read }}</div>
               </div>
               <div style="margin-top:6px;height:10px;background:#171717;border-radius:3px;overflow:hidden">
                 <div style="height:100%;width:{{ h.barPct }}%;background:{{ h.color }}"></div>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-        <div style="margin-top:20px;height:1px;background:rgba(255,255,255,0.2)"></div>
-        <div style="margin-top:20px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#949494">Actuals · no comparable goal</div>
-        <div style="margin-top:12px;display:flex;flex-direction:column;gap:13px">
-          <sc-for list="{{ z3.actuals }}" as="h" hint-placeholder-count="2">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap">
-                <div style="font-size:13px;color:#FFFFFF">{{ h.name }}</div>
-                <div style="font-size:13px;font-weight:600;color:#949494;font-variant-numeric:tabular-nums">{{ h.read }}</div>
-              </div>
-              <div style="margin-top:6px;height:10px;background:#171717;border-radius:3px;overflow:hidden">
-                <div style="height:100%;width:100%;background:#4A4A4A"></div>
               </div>
             </div>
           </sc-for>
@@ -3375,15 +3380,16 @@ class Component extends DCLogic {
       { name: "Avg videos per participant (matched)", actual: 9.6, goal: 14.1, pct: 68, fmt: "d" },
       { name: "PGC80 posts (matched P2,4,5)", actual: 3889, goal: 6740, pct: 58, fmt: "n" },
       { name: "Qualified publishes", actual: 13592, goal: 35504, pct: 38, fmt: "n" },
-      { name: "10K+ creator HC growth", actual: -36, goal: 4.4, pct: 0, fmt: "p", readOverride: "-36.0% vs +4.4% target · 40.4pp below" }
+      { name: "10K+ creator HC growth", actual: -36, goal: 4.4, pct: 0, fmt: "p", barOverride: 100, gap: true, readOverride: "-36.0% vs +4.4% target · 40.4pp below" }
     ];
     const ahead = health.filter(h => h.pct >= 100), behind = health.filter(h => h.pct < 100)
       .sort((a, b) => a.pct - b.pct);
     const healthRow = h => ({
       name: h.name,
       read: h.readOverride || (this.fmtNum(h.actual, h.fmt) + " of " + this.fmtNum(h.goal, h.fmt) + " · " + h.pct + "%"),
-      barPct: Math.max(2, Math.min(100, h.pct)),
-      color: h.pct >= 100 ? "#2ECC71" : h.pct >= 80 ? "#FF8A00" : RED,
+      barPct: h.barOverride !== undefined ? h.barOverride : Math.max(2, Math.min(100, h.pct)),
+      color: h.gap ? "repeating-linear-gradient(45deg,#FF0050 0 10px,#8F002D 10px 20px)" : h.pct >= 100 ? "#2ECC71" : h.pct >= 80 ? "#FF8A00" : RED,
+      readColor: h.pct >= 100 ? "#2ECC71" : h.pct >= 80 ? "#FF8A00" : RED,
       partial: false
     });
     const hcMax = Math.max(...C.hc.bands.map(b => Math.max(b.beforePct, b.afterPct)));
@@ -4255,37 +4261,53 @@ class Component extends DCLogic {
     const attColor = att => att === null ? "#3A3A3A" : att >= 1 ? "#2ECC71" : att >= 0.8 ? "#FF8A00" : "#FF0050";
     const row = (label, actual, goal, fmt, note, opts) => {
       opts = opts || {};
-      const att = (!opts.suppress && actual !== null && actual !== undefined && goal) ? actual / goal : null;
-      return { label, actual: fmt(actual), goal: fmt(goal),
-        att: opts.attText || (att === null ? "—" : (att >= 0.995 && att < 1 ? (att*100).toFixed(1) : Math.round(att * 100)) + "% of goal"),
-        bar: att === null ? 0 : Math.min(100, Math.max(0, att * 100)),
-        color: opts.color || attColor(att), note: note || "" };
+      const hasA = actual !== null && actual !== undefined, hasG = goal !== null && goal !== undefined && goal !== 0;
+      const att = (!opts.suppress && hasA && hasG) ? actual / goal : null;
+      const fallbackAtt = !hasA && hasG ? "awaiting actuals" : hasA && !hasG ? fmt(actual) + " actual · no goal set" : "no data yet";
+      return { label, actual: hasA ? fmt(actual) : "awaiting", goal: opts.goalText || (hasG ? fmt(goal) : "no goal set"),
+        att: opts.attText || (att === null ? fallbackAtt : (att >= 0.995 && att < 1 ? (att*100).toFixed(1) : Math.round(att * 100)) + "% of goal"),
+        bar: opts.bar !== undefined ? opts.bar : att === null ? (hasA ? 100 : 0) : Math.min(100, Math.max(0, att * 100)),
+        color: opts.color || (att === null ? "#9A9A9A" : attColor(att)), note: note || "" };
     };
     const partNote = single ? "unique Join creators this phase" :
       "matched-phase average actual vs goal (phases with both) · exit goal " + fmtN(a.partG) + " · unique cumulative awaiting deduped creator data, participant-phases are never summed as unique";
     const partSum = rows.reduce((s, x) => s + (x.partA || 0), 0);
+    const heroAtt = (actual, goal) => (actual !== null && actual !== undefined && goal) ? actual / goal : null;
+    const partAtt = heroAtt(single ? a.partA : a.partAvgA, single ? a.partG : a.partAvgG);
     const hero = [
       { label: "Milestone participants", value: single ? fmtN(a.partA) : fmt1(a.partAvgA) + " / phase",
+        att: partAtt === null ? "awaiting actuals" : Math.round(partAtt * 100) + "% of goal",
+        bar: partAtt === null ? 0 : Math.min(100, partAtt * 100), attColor: attColor(partAtt), barColor: attColor(partAtt),
         detail: single ? "unique Join creators · goal " + fmtN(a.partG)
           : fmtN(partSum) + " participant-phases across " + rows.length + " phases (not unique) · matched phase-average goal " + fmt1(a.partAvgG) + " · exit goal " + fmtN(a.partG) + " · unique cumulative needs deduped creator data" },
-      { label: "SRP graduations", value: fmtN(a.srpA),
+      { label: "SRP graduations", value: a.srpA === null || a.srpA === undefined ? "awaiting" : fmtN(a.srpA),
+        att: a.srpG ? Math.round(a.srpA / a.srpG * 100) + "% of goal " + fmtN(a.srpG) : fmtN(a.srpA) + " actual · no FY26 goal set",
+        bar: 100, attColor: a.srpG ? attColor(a.srpA / a.srpG) : "#C9C9C9",
+        barColor: a.srpG ? attColor(a.srpA / a.srpG) : "#8A8A8A",
         detail: (a.srpG ? "goal " + fmtN(a.srpG) + " · " : "no FY26 goal set in tracker · ") + rows.map(x => "P" + x.n + " " + fmtN(x.srpA)).join(" · ") },
       { label: "10K+ creator HC growth", value: year === "FY26" ? "−36.0%" : fmtP(a.hcG),
-        detail: year === "FY26" ? "Jul–Nov 2026 measured · target +4.4% · 5,127 to 3,281 PGC80 posts" : "Q1 benchmark path −1% / 0% / +1% · awaiting actuals" }
+        att: year === "FY26" ? "40.4pp below +4.4% target" : "benchmark · awaiting actuals",
+        bar: 100, attColor: year === "FY26" ? "#FF0050" : "#C9C9C9",
+        barColor: year === "FY26" ? "repeating-linear-gradient(45deg,#FF0050 0 10px,#8F002D 10px 20px)" : "#8A8A8A",
+        detail: year === "FY26" ? "Jul–Nov 2026 measured · target +4.4% · 5,127 to 3,281 PGC80 posts · striped bar = gap to target" : "Q1 benchmark path −1% / 0% / +1% · awaiting actuals" },
+      { label: "Qualified video views", value: a.viewsA === null || a.viewsA === undefined ? "awaiting" : fmtV(a.viewsA),
+        att: a.viewsA === null || a.viewsA === undefined ? "awaiting actuals" : fmtV(a.viewsA) + " actual · not comparable",
+        bar: a.viewsA === null || a.viewsA === undefined ? 0 : 100, attColor: "#C9C9C9", barColor: "#8A8A8A",
+        detail: "goal not comparable · views definition pending in tracker" }
     ];
     const outRows = [
       row("Milestone participants (unique)", single ? a.partA : a.partAvgA, single ? a.partG : a.partAvgG, single ? fmtN : fmt1, partNote),
-      row("SRP graduations", a.srpA, a.srpG, fmtN, a.srpG ? "additive" : "additive · no FY26 goal set in tracker (TBC) · 240 total Phases 1–7"),
+      row("SRP graduations", a.srpA, a.srpG, fmtN, a.srpG ? "additive" : "additive · no FY26 goal set in tracker · " + rows.map(x => "P" + x.n + " " + fmtN(x.srpA)).join(" · "), a.srpG ? {} : { attText: fmtN(a.srpA) + " actual · no FY26 goal set", bar: 100, color: "#C9C9C9", goalText: "no goal set" }),
       row("10K+ creator HC post growth", year === "FY26" && !single ? -0.36 : a.hcA, year === "FY26" && !single ? 0.044 : a.hcG, fmtP, year === "FY27" ? "primary · Q1 benchmark path −1% / 0% / +1%, average 0%" :
         "primary · FY26 measured Jul–Nov 2026: −36.0% vs +4.4% target; not a phase metric",
-        year === "FY26" && !single ? { attText: "40.4pp below target", color: "#FF0050", suppress: true } : {}),
+        year === "FY26" && !single ? { attText: "−36.0% vs +4.4% · 40.4pp below target", color: "#FF0050", suppress: true, bar: 100 } : {}),
       row("Onboarding rate (opt-in)", a.optinA, a.optinG, fmtP, "milestone Join creators / eligible roster, weighted by roster size · same phases actual and goal"),
       row("Active participation rate", a.activeA, a.activeG, fmtP, "matched phases only (FY26 Phases 1 and 3 have both actual and goal; Phases 5–7 tracker row was opt-in, not active)"),
       row("Avg videos per participant", a.avgA, a.avgG, fmt1, "weighted: publishes / participant-phases"),
       row("Qualified publishes", a.pubA, a.pubG, fmtN, "additive, same phases actual and goal · tracker repeats an 8,134 target in Phases 1, 6 and 7, so read attainment with that caveat"),
       row("PGC80 qualified publishes", a.pgcA, a.pgcG, fmtN, "matched phases only (FY26 Phases 2, 4, 5 have both actual and goal; Phase 3 actual missing, Phases 1/6/7 have no goal). All-phase actual total is " + fmtN(a.pgcAllA) + " with Phase 3 missing."),
       row("PGC80 qualified video rate", a.rateA, a.rateG, fmtP, "matched phases only, weighted by qualified publishes (FY26 Phases 2, 4, 5, 6, 7). This is a rate, not count attainment: Phase 2 alone was 20% vs 41% goal (49% of goal) and 300 of 705 posts (43%)."),
-      row("Qualified video views", a.viewsA, a.viewsG, fmtV, "attainment suppressed: FY26 views definition pending and tracker goals are not on the same basis (actuals may count all enrolled-creator views), so a % of goal would mislead", { suppress: true, attText: "not comparable", color: "#7C7C7C" })
+      row("Qualified video views", a.viewsA, a.viewsG, fmtV, "attainment suppressed: FY26 views definition pending and tracker goals are not on the same basis (actuals may count all enrolled-creator views), so a % of goal would mislead", { suppress: true, attText: fmtV(a.viewsA) + " actual · not comparable", color: "#C9C9C9", bar: 100, goalText: "not comparable" })
     ];
     const btn = (label, on, fn) => ({ label, onClick: fn,
       color: on ? "#000000" : "#FFFFFF", bg: on ? "#2DCCD3" : "#141414",

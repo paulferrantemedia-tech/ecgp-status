@@ -1,0 +1,82 @@
+  <div id="sec-reporting" data-sec="reporting" data-screen-label="Reporting · FY26 / FY27" style="scroll-margin-top:76px;margin-top:10px;display:flex;align-items:baseline;gap:16px;padding-bottom:11px;border-bottom:2px solid #2DCCD3;flex-wrap:wrap">
+    <div style="font-size:20px;font-weight:700;letter-spacing:-0.03em;color:#2DCCD3">Reporting · FY26 / FY27</div>
+    <div style="font-size:12px;color:#7C7C7C">Phase siloed, or cumulative actual vs cumulative goal · unique creators, weighted rates</div>
+  </div>
+
+  <div style="background:#0D0D0D;border:1px solid rgba(255,255,255,0.15);border-radius:5px;padding:20px 24px">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <sc-for list="{{ rep.years }}" as="o" hint-placeholder-count="2">
+          <button sc-camel-on-click="{{ o.onClick }}" style="font-size:12px;font-weight:700;letter-spacing:0.06em;color:{{ o.color }};background:{{ o.bg }};border:1px solid {{ o.border }};border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit">{{ o.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <sc-for list="{{ rep.views }}" as="o" hint-placeholder-count="4">
+          <button sc-camel-on-click="{{ o.onClick }}" style="font-size:12px;font-weight:600;color:{{ o.color }};background:{{ o.bg }};border:1px solid {{ o.border }};border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit">{{ o.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <sc-for list="{{ rep.phases }}" as="o" hint-placeholder-count="8">
+          <button sc-camel-on-click="{{ o.onClick }}" style="font-size:11px;font-weight:600;color:{{ o.color }};background:{{ o.bg }};border:1px solid {{ o.border }};border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit">{{ o.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <sc-for list="{{ rep.quarters }}" as="o" hint-placeholder-count="3">
+          <button sc-camel-on-click="{{ o.onClick }}" style="font-size:11px;font-weight:600;color:{{ o.color }};background:{{ o.bg }};border:1px solid {{ o.border }};border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit">{{ o.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
+      <div style="font-size:17px;font-weight:700;color:#FFFFFF">{{ rep.title }}</div>
+      <div style="font-size:12px;font-weight:600;color:#FBEB35">{{ rep.status }}</div>
+    </div>
+    <div style="margin-top:14px;overflow-x:auto">
+      <div style="min-width:760px">
+        <div style="display:grid;grid-template-columns:1.4fr 0.7fr 0.7fr 1fr 1.6fr;gap:12px;border-bottom:1px solid rgba(255,255,255,0.2);padding:8px 0;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7C7C7C">
+          <div>Metric</div><div style="text-align:right">Actual</div><div style="text-align:right">Goal</div><div>Attainment</div><div>Definition / coverage</div>
+        </div>
+        <sc-for list="{{ rep.rows }}" as="r" hint-placeholder-count="10">
+          <div style="display:grid;grid-template-columns:1.4fr 0.7fr 0.7fr 1fr 1.6fr;gap:12px;border-bottom:1px solid rgba(255,255,255,0.08);padding:10px 0;align-items:start">
+            <div style="font-size:13px;font-weight:600;color:#FFFFFF">{{ r.label }}</div>
+            <div style="font-size:14px;font-weight:700;color:#FFFFFF;text-align:right;font-variant-numeric:tabular-nums">{{ r.actual }}</div>
+            <div style="font-size:13px;color:#BDBDBD;text-align:right;font-variant-numeric:tabular-nums">{{ r.goal }}</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:{{ r.color }}">{{ r.att }}</div>
+              <div style="margin-top:5px;height:5px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden"><div style="height:100%;width:{{ r.bar }}%;background:{{ r.color }}"></div></div>
+            </div>
+            <div style="font-size:11px;color:#7C7C7C;line-height:1.45">{{ r.note }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:14px;font-size:11px;color:#7C7C7C;line-height:1.6">{{ rep.caveats }}</div>
+  </div>
+
+  <div id="sec-yoy" data-sec="yoy" data-screen-label="Year on Year" style="scroll-margin-top:76px;margin-top:10px;display:flex;align-items:baseline;gap:16px;padding-bottom:11px;border-bottom:2px solid #BAF6F0;flex-wrap:wrap">
+    <div style="font-size:20px;font-weight:700;letter-spacing:-0.03em;color:#EDD4B2">Year on Year</div>
+    <div style="font-size:12px;color:#7C7C7C">Key metrics only · FY26 actual per phase (Phases 1–7) vs FY27 Q1 benchmark per phase · FY27 actuals awaiting Phase 9</div>
+  </div>
+
+  <div style="background:#0D0D0D;border:1px solid rgba(255,255,255,0.15);border-radius:5px;padding:20px 24px">
+    <div style="display:flex;gap:18px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">
+      <span style="color:#7C7C7C">■ FY26 actual</span><span style="color:#2DCCD3">■ FY27 Q1 benchmark</span>
+    </div>
+    <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+      <sc-for list="{{ rep.yoy }}" as="y" hint-placeholder-count="9">
+        <div style="border:1px solid rgba(255,255,255,0.12);border-radius:5px;padding:16px">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#FFFFFF">{{ y.label }}</div>
+            <div style="font-size:12px;font-weight:700;color:{{ y.dColor }}">{{ y.delta }}</div>
+          </div>
+          <div style="margin-top:12px;font-size:11px;color:#7C7C7C">FY26 · {{ y.old }}</div>
+          <div style="margin-top:4px;height:7px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden"><div style="height:100%;width:{{ y.oldBar }}%;background:#7C7C7C"></div></div>
+          <div style="margin-top:10px;font-size:11px;color:#2DCCD3">FY27 Q1 benchmark · {{ y.neu }}</div>
+          <div style="margin-top:4px;height:7px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden"><div style="height:100%;width:{{ y.newBar }}%;background:#2DCCD3"></div></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;font-size:11px;color:#7C7C7C;line-height:1.6">Not like-for-like yet: FY27 bars are locked benchmarks, not results, and FY26 Phase 5–7 active-participation and Phase 3 PGC80 data are incomplete in the tracker. This section becomes actual vs actual once Phase 9 lands.</div>
+  </div>
+
